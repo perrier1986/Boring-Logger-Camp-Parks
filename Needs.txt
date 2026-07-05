@@ -1,0 +1,234 @@
+For this project, I’d build the app around **events + samples**, not just one continuous soil column. Mud rotary cuttings are messy, and a lot of the useful record is *what happened at what depth/time*.
+
+## Minimum app sections
+
+### 1. Project / boring header
+
+Have this entered once:
+
+| Field           | Example                         |
+| --------------- | ------------------------------- |
+| Project         | Camp Parks Thermal Conductivity |
+| Job No.         | 117657-001                      |
+| Permit No.      | 2026041                         |
+| Bore ID         | SW-01-26                        |
+| Zone 7 Well ID  | 2S1E31F001                      |
+| Date            | 7/3/2026                        |
+| Logged by       | Louis Larios                    |
+| Driller         | Malcolm Drilling Company        |
+| Drilling method | Mud rotary                      |
+| Planned depth   | 400 ft bgs                      |
+| Coordinates     | 37.71908787, -121.906255        |
+
+The permit identifies SW-01-26, 400-ft total depth, mud rotary, Malcolm Drilling, and the Zone 7 permit/well info, so those are worth locking into the header. 
+
+---
+
+### 2. Daily activity log
+
+This is a running timeline.
+
+| Time |   Depth | Activity / note                      |
+| ---- | ------: | ------------------------------------ |
+| 0700 |    0 ft | Arrived on site, safety meeting held |
+| 0730 |    0 ft | Rig setup                            |
+| 0815 | 0–30 ft | Installing 8-inch casing             |
+| 1030 |   18 ft | Driller reports clayey cuttings      |
+| 1200 |   30 ft | Upper casing complete                |
+
+Fields to include:
+
+* Time
+* Depth at time of event
+* Activity type: mobilization, drilling, casing, delay, sample, grouting, inspection, demob
+* Notes
+* Photo attachment
+* Who provided the info, if applicable: driller, S&W, Zone 7, base, etc.
+
+This is where you log schedule delays, tooling changes, casing installation, drilling progress, and anything unusual.
+
+---
+
+### 3. Sample log
+
+Since Steve told you **sample every 25 ft**, make this very easy to enter.
+
+| Field          | Example                                                 |
+| -------------- | ------------------------------------------------------- |
+| Sample ID      | SW-01-26-025                                            |
+| Depth interval | 0–25 ft                                                 |
+| Date/time      | 7/3/26, 0930                                            |
+| Sample type    | Mud rotary cuttings                                     |
+| Container      | Jar                                                     |
+| Collected by   | LL                                                      |
+| Description    | Brown silty sand with gravel, cuttings from mud returns |
+| Photo          | yes/no                                                  |
+
+Use intervals like:
+
+* 0–25 ft
+* 25–50 ft
+* 50–75 ft
+* 75–100 ft
+  …to 400 ft.
+
+At 400 ft, that’s about **16 samples**, so your 24 jars are enough.
+
+---
+
+### 4. Soil/cuttings description
+
+For each sample interval, include fields/dropdowns for:
+
+* Primary material: clay, silt, sand, gravel, mixed
+* Secondary material: sandy, silty, clayey, gravelly
+* Color
+* Grain size: fine/medium/coarse
+* Gravel content: trace/some/with
+* Plasticity: low/medium/high, if clayey
+* Moisture appearance: dry/moist/wet/muddy return
+* Odor/staining: none/yes
+* Notes
+
+Important wording: call it **cuttings from mud rotary returns**, not an undisturbed sample.
+
+Example:
+
+> Cuttings consist of brown silty sand with gravel; fine to coarse sand; trace clay; observed from mud rotary returns.
+
+---
+
+### 5. Drilling conditions
+
+This should be separate from the soil description because it matters for constructability.
+
+Track:
+
+* Drilling rate: fast/moderate/slow
+* Hard drilling
+* Chatter/bouncing
+* Gravel/cobbles suspected
+* Loss of circulation
+* Reduced mud return
+* No mud return
+* Excess grout/mud take
+* Obstruction
+* Caving/sloughing
+* Tooling/bit changes
+* Casing depth
+
+Also include a checkbox:
+
+> Static groundwater level not measured due to mud rotary drilling methods.
+
+That will keep the log from accidentally implying you measured groundwater.
+
+---
+
+### 6. Casing and seal tracking
+
+For this permit, the upper seal is important. The issued permit shows an **8-inch-diameter cement surface seal to approximately 30 ft**, and below that, **5-7/8-inch diameter from below the surface seal to total depth**. 
+
+Fields:
+
+* Surface casing diameter
+* Surface casing depth
+* Cement seal start depth
+* Cement seal bottom depth
+* Cement type: neat cement / sand cement
+* Tremie used: yes/no
+* Zone 7 contacted: yes/no
+* Zone 7 inspector call/visit time
+* Notes
+
+---
+
+### 7. Loop installation / grouting
+
+For Tuesday’s work, include:
+
+* Total depth reached
+* Loop type: 1¼-inch HDPE U-bend
+* Loop installed time
+* Any difficulty lowering loop
+* Grout product: GeoPro TG Lite / PowerTEC
+* Mix: 2 bags TG Lite + 1 bag PowerTEC + 33 gallons fresh water
+* Grout start time
+* Grout end time
+* Tremie pipe used
+* Tremie bottom maintained in grout: yes/no/unknown
+* Grout volume/batches used
+* Any loss zones or unusual grout take
+* Photos of grout bags/mixing/tremie setup
+
+The attached permit includes the GeoPro grout specs and batch recipe as part of the permit package. 
+
+---
+
+### 8. Photos
+
+Each photo should automatically store:
+
+* Date/time
+* Boring ID
+* Depth, if applicable
+* Caption
+* Photo category: location, setup, cuttings, sample jar, casing, grout, loop, site condition
+
+Example captions:
+
+* “SW-01-26 location before drilling”
+* “Cuttings from 75–100 ft interval”
+* “Sample jars through 150 ft”
+* “8-inch surface casing installation”
+* “GeoPro grout bags prior to mixing”
+
+---
+
+### 9. Safety / utility notes
+
+Keep this as an **attendance/observation record**, not a certification.
+
+Fields:
+
+* Safety meeting held: yes/no
+* Date/time
+* Attendees
+* Topics discussed
+* Utility markings observed: yes/no
+* DigAlert ticket/permit info if provided
+* Notes
+
+Avoid app wording like “utilities cleared/certified” unless you personally have authority and documentation. Better wording:
+
+> Utility clearance/marking discussed prior to drilling. Utility clearance performed by others.
+
+---
+
+## Simple data structure
+
+The app could export four CSV tables:
+
+1. **Boring_Header.csv**
+2. **Daily_Activity_Log.csv**
+3. **Sample_Log.csv**
+4. **Installation_Grouting_Log.csv**
+
+That is better than one giant form because you can keep adding entries during the day.
+
+## Most important fields for your first version
+
+Start with these:
+
+* Date/time
+* Boring ID
+* Current depth
+* Activity/event
+* Sample depth interval
+* Cuttings description
+* Drilling conditions
+* Photo
+* Notes
+* Export to CSV/PDF
+
+That would already be useful in the field and easier than trying to create a full gINT replacement on day one.

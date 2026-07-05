@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#18392f">
+  <meta name="description" content="Offline-first field boring logger">
+  <title>Boring Logger</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">FIELD LOGGER</p>
+      <h1>Boring Logger</h1>
+    </div>
+    <div id="saveStatus" class="save-status" role="status" aria-live="polite">
+      <span class="status-dot"></span>
+      <span>Starting…</span>
+    </div>
+  </header>
+
+  <main id="app" class="app-shell">
+    <section id="project" class="page active" aria-labelledby="project-title">
+      <div class="section-heading">
+        <div>
+          <p class="step">01 / PROJECT</p>
+          <h2 id="project-title">Boring header</h2>
+        </div>
+        <span class="autosave-label">Autosaved</span>
+      </div>
+
+      <div class="card form-grid" data-section="project">
+        <label class="wide">Project
+          <input data-bind="project.project" autocomplete="organization">
+        </label>
+        <label>Job number
+          <input data-bind="project.jobNumber">
+        </label>
+        <label>Permit number
+          <input data-bind="project.permitNumber">
+        </label>
+        <label>Boring ID
+          <input data-bind="project.boringId" placeholder="SW-01-26">
+        </label>
+        <label>Well ID
+          <input data-bind="project.wellId">
+        </label>
+        <label>Date
+          <input type="date" data-bind="project.date">
+        </label>
+        <label>Logged by
+          <input data-bind="project.loggedBy" autocomplete="name">
+        </label>
+        <label>Driller
+          <input data-bind="project.driller">
+        </label>
+        <label>Drilling method
+          <select data-bind="project.method">
+            <option>Mud rotary</option>
+            <option>Hollow-stem auger</option>
+            <option>Sonic</option>
+            <option>Air rotary</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Planned depth (ft bgs)
+          <input type="number" inputmode="decimal" data-bind="project.plannedDepth">
+        </label>
+        <label>Routine sample interval (ft)
+          <input type="number" inputmode="decimal" min="1" data-bind="project.sampleInterval">
+        </label>
+        <label>Latitude
+          <input type="number" inputmode="decimal" step="any" data-bind="project.latitude">
+        </label>
+        <label>Longitude
+          <input type="number" inputmode="decimal" step="any" data-bind="project.longitude">
+        </label>
+        <button type="button" id="getLocation" class="secondary wide">Use current location</button>
+      </div>
+
+      <div class="card notice">
+        <strong>Field data stays on this device.</strong>
+        <p>Create an off-device backup periodically and at the end of every shift.</p>
+      </div>
+    </section>
+
+    <section id="activity" class="page" aria-labelledby="activity-title">
+      <div class="section-heading">
+        <div>
+          <p class="step">02 / TIMELINE</p>
+          <h2 id="activity-title">Daily activity</h2>
+        </div>
+        <button type="button" class="primary compact" data-add="activity">+ Add</button>
+      </div>
+      <div id="activityList" class="record-list"></div>
+      <div id="activityEmpty" class="empty-state">No activity entries yet.</div>
+    </section>
+
+    <section id="samples" class="page" aria-labelledby="samples-title">
+      <div class="section-heading">
+        <div>
+          <p class="step">03 / SAMPLES</p>
+          <h2 id="samples-title">Samples &amp; cuttings</h2>
+        </div>
+        <div class="heading-actions">
+          <button type="button" class="primary compact" data-add="sample-scheduled">+ 25 ft</button>
+          <button type="button" class="secondary compact" data-add="sample-change">+ Soil change</button>
+        </div>
+      </div>
+      <div id="sampleList" class="record-list"></div>
+      <div id="sampleEmpty" class="empty-state">No samples yet. The first interval will use the project sample interval.</div>
+    </section>
+
+    <section id="installation" class="page" aria-labelledby="installation-title">
+      <div class="section-heading">
+        <div>
+          <p class="step">04 / INSTALLATION</p>
+          <h2 id="installation-title">Casing, loop &amp; grout</h2>
+        </div>
+        <span class="autosave-label">Autosaved</span>
+      </div>
+
+      <div class="card">
+        <h3>Casing and seal</h3>
+        <div class="form-grid">
+          <label>Surface casing diameter (in)
+            <input type="number" inputmode="decimal" step="any" data-bind="installation.casingDiameter">
+          </label>
+          <label>Surface casing depth (ft)
+            <input type="number" inputmode="decimal" step="any" data-bind="installation.casingDepth">
+          </label>
+          <label>Seal start depth (ft)
+            <input type="number" inputmode="decimal" step="any" data-bind="installation.sealStart">
+          </label>
+          <label>Seal bottom depth (ft)
+            <input type="number" inputmode="decimal" step="any" data-bind="installation.sealBottom">
+          </label>
+          <label>Cement type
+            <select data-bind="installation.cementType">
+              <option value="">Select…</option>
+              <option>Neat cement</option>
+              <option>Sand cement</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Tremie used
+            <select data-bind="installation.sealTremie">
+              <option value="">Select…</option>
+              <option>Yes</option><option>No</option><option>Unknown</option>
+            </select>
+          </label>
+          <label>Inspector contact/visit time
+            <input type="datetime-local" data-bind="installation.inspectorTime">
+          </label>
+          <label class="wide">Casing/seal notes
+            <textarea data-bind="installation.casingNotes"></textarea>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Loop and grouting</h3>
+        <div class="form-grid">
+          <label>Total depth reached (ft)
+            <input type="number" inputmode="decimal" step="any" data-bind="installation.totalDepth">
+          </label>
+          <label>Loop type
+            <input data-bind="installation.loopType" placeholder="1¼-inch HDPE U-bend">
+          </label>
+          <label>Loop installed time
+            <input type="datetime-local" data-bind="installation.loopTime">
+          </label>
+          <label>Grout product
+            <input data-bind="installation.groutProduct" placeholder="GeoPro TG Lite / PowerTEC">
+          </label>
+          <label>Grout start
+            <input type="datetime-local" data-bind="installation.groutStart">
+          </label>
+          <label>Grout end
+            <input type="datetime-local" data-bind="installation.groutEnd">
+          </label>
+          <label>Batches used
+            <input type="number" inputmode="decimal" step="any" data-bind="installation.batches">
+          </label>
+          <label>Grout volume
+            <input data-bind="installation.groutVolume">
+          </label>
+          <label>Tremie bottom maintained in grout
+            <select data-bind="installation.tremieMaintained">
+              <option value="">Select…</option>
+              <option>Yes</option><option>No</option><option>Unknown</option>
+            </select>
+          </label>
+          <label class="wide">Mix / installation / loss-zone notes
+            <textarea data-bind="installation.groutNotes"></textarea>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Safety and utility observations</h3>
+        <div class="form-grid">
+          <label>Safety meeting held
+            <select data-bind="safety.meetingHeld">
+              <option value="">Select…</option><option>Yes</option><option>No</option>
+            </select>
+          </label>
+          <label>Meeting time
+            <input type="datetime-local" data-bind="safety.meetingTime">
+          </label>
+          <label class="wide">Attendees/topics
+            <textarea data-bind="safety.attendees"></textarea>
+          </label>
+          <label>Utility markings observed
+            <select data-bind="safety.markingsObserved">
+              <option value="">Select…</option><option>Yes</option><option>No</option>
+            </select>
+          </label>
+          <label>DigAlert / permit information
+            <input data-bind="safety.ticket">
+          </label>
+          <label class="wide">Notes
+            <textarea data-bind="safety.notes" placeholder="Utility clearance/marking discussed prior to drilling. Utility clearance performed by others."></textarea>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section id="photos" class="page" aria-labelledby="photos-title">
+      <div class="section-heading">
+        <div>
+          <p class="step">05 / PHOTOS</p>
+          <h2 id="photos-title">Field photos</h2>
+        </div>
+        <label class="primary compact file-button">+ Photo
+          <input id="photoInput" type="file" accept="image/*" capture="environment" multiple>
+        </label>
+      </div>
+      <p class="section-help">Photos are resized before storage to reduce backup size.</p>
+      <div id="photoList" class="photo-grid"></div>
+      <div id="photoEmpty" class="empty-state">No photos stored.</div>
+    </section>
+
+    <section id="backup" class="page" aria-labelledby="backup-title">
+      <div class="section-heading">
+        <div>
+          <p class="step">06 / PROTECT</p>
+          <h2 id="backup-title">Backup &amp; restore</h2>
+        </div>
+      </div>
+
+      <div id="backupHealth" class="card health-card"></div>
+
+      <div class="card">
+        <h3>Create complete backup</h3>
+        <p>Includes the restorable database, CSV reports, photos, and integrity checksums.</p>
+        <button type="button" id="createBackup" class="primary full">Create and verify ZIP backup</button>
+        <p id="backupProgress" class="helper" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="card danger-zone">
+        <h3>Restore a backup</h3>
+        <p>Restoring replaces data currently stored in this app. A safety copy is downloaded first.</p>
+        <label class="secondary full file-button">Choose backup ZIP
+          <input id="restoreInput" type="file" accept=".zip,application/zip">
+        </label>
+      </div>
+
+      <div class="card">
+        <h3>Recovery tools</h3>
+        <button type="button" id="downloadJson" class="secondary full">Download database JSON</button>
+        <button type="button" id="installApp" class="secondary full hidden">Install app on this phone</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="App sections">
+    <button type="button" class="nav-item active" data-page="project"><span>⌂</span>Project</button>
+    <button type="button" class="nav-item" data-page="activity"><span>≡</span>Activity</button>
+    <button type="button" class="nav-item" data-page="samples"><span>◫</span>Samples</button>
+    <button type="button" class="nav-item" data-page="installation"><span>⌁</span>Install</button>
+    <button type="button" class="nav-item" data-page="photos"><span>▣</span>Photos</button>
+    <button type="button" class="nav-item" data-page="backup"><span>↓</span>Backup</button>
+  </nav>
+
+  <dialog id="confirmDialog">
+    <form method="dialog">
+      <h2 id="dialogTitle">Confirm</h2>
+      <p id="dialogMessage"></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="secondary">Cancel</button>
+        <button value="confirm" class="danger">Continue</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
